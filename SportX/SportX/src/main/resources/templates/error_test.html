@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Boot ApplicationContext Error Solution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .main-content {
+            grid-column: 1;
+        }
+
+        .sidebar {
+            grid-column: 2;
+        }
+
+        h2 {
+            color: #2575fc;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        h3 {
+            color: #6a11cb;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .error-box {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .solution-box {
+            background: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        code {
+            font-family: 'Source Code Pro', monospace;
+            background: #f7f7f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .step {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #6a11cb;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #6a11cb;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .tip {
+            background: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning {
+            background: #fffbeb;
+            border-left: 4px solid #d69e2e;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .common-issues {
+            margin-top: 30px;
+        }
+
+        .issue {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2575fc;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1a60c0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Spring Boot ApplicationContext Error Solution</h1>
+        <p class="subtitle">How to fix "Error starting ApplicationContext" in your Spring Boot application</p>
+    </header>
+
+    <div class="content">
+        <div class="main-content">
+            <h2>Understanding the Error</h2>
+            <p>The "Error starting ApplicationContext" typically occurs when Spring Boot fails to start your application due to configuration issues, missing beans, or other problems in your application context.</p>
+
+            <div class="error-box">
+                Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+            </div>
+
+            <h2>Step-by-Step Solution</h2>
+
+            <div class="step">
+                <h3><span class="step-number">1</span>Enable Debug Mode</h3>
+                <p>As suggested in the error message, run your application with debug mode enabled to get more detailed information about what went wrong.</p>
+
+                <p>If you're using the command line:</p>
+                <pre>java -jar your-application.jar --debug</pre>
+
+                <p>Or if you're using Maven:</p>
+                <pre>mvn spring-boot:run -Dspring-boot.run.debug=true</pre>
+
+                <p>Alternatively, add this to your <code>application.properties</code>:</p>
+                <pre>debug=true</pre>
+
+                <div class="tip">
+                    <strong>Tip:</strong> The debug output will show a condition evaluation report that explains why certain beans were created or not created.
+                </div>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span>Check for Common Configuration Issues</h3>
+                <p>Examine your configuration files for potential issues:</p>
+
+                <ul>
+                    <li>Check your <code>application.properties</code> or <code>application.yml</code> for correct syntax</li>
+                    <li>Verify database connection properties if you're using a database</li>
+                    <li>Ensure all required properties are defined</li>
+                    <li>Check for circular dependencies between beans</li>
+                </ul>
+
+                <p>Example of correct application.properties:</p>
+                <pre># Database configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/yourdb
+spring.datasource.username=dbuser
+spring.datasource.password=dbpass
+
+# JPA settings
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# Server port
+server.port=8080</pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span>Check Your Bean Definitions</h3>
+                <p>ApplicationContext errors often occur due to problems with bean definitions:</p>
+
+                <ul>
+                    <li>Missing <code>@Component</code>, <code>@Service</code>, <code>@Repository</code> or <code>@Controller</code> annotations</li>
+                    <li>Incorrect use of <code>@Autowired</code></li>
+                    <li>Bean creation exceptions in configuration classes</li>
+                </ul>
+
+                <p>Example of a correct service bean:</p>
+                <pre>@Service
+public class MemberServiceImpl implements MemberService {
+
+    private final MemberRepository memberRepository;
+
+    @Autowired
+    public MemberServiceImpl(MemberRepository memberRepository) {
+        this.memberRepository = memberRepository;
+    }
+
+    // Your service methods
+}</pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">4</span>Check Your Main Application Class</h3>
+                <p>Ensure your main application class is properly annotated:</p>
+
+                <pre>@SpringBootApplication
+public class SportXApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(SportXApplication.class, args);
+    }
+}</pre>
+
+                <div class="warning">
+                    <strong>Warning:</strong> Make sure your main class is in a root package above other classes. Spring Boot components are automatically scanned from the package of the class with @SpringBootApplication downward.
+                </div>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">5</span>Check Database Configuration</h3>
+                <p>If your application uses a database, verify:</p>
+
+                <ul>
+                    <li>Database server is running</li>
+                    <li>Connection parameters are correct</li>
+                    <li>Database driver is included in dependencies</li>
+                    <li>Entity classes are properly annotated</li>
+                </ul>
+
+                <p>Example of a correct entity class:</p>
+                <pre>@Entity
+@Table(name = "members")
+public class Member {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String firstName;
+
+    @Column(nullable = false)
+    private String lastName;
+
+    // Getters and setters
+}</pre>
+            </div>
+
+            <h2>Additional Troubleshooting Steps</h2>
+
+            <ul>
+                <li>Check for version conflicts in your Maven or Gradle dependencies</li>
+                <li>Verify that all required dependencies are included</li>
+                <li>Clean and rebuild your project (<code>mvn clean install</code> or Gradle equivalent)</li>
+                <li>Check the stack trace for more specific error messages</li>
+                <li>Ensure your Java version is compatible with Spring Boot version</li>
+            </ul>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-content">
+                <h3>Common Causes</h3>
+                <p>This error is typically caused by:</p>
+
+                <ul>
+                    <li>Missing or incorrect configuration</li>
+                    <li>Database connection issues</li>
+                    <li>Bean creation errors</li>
+                    <li>Circular dependencies</li>
+                    <li>Missing dependencies</li>
+                    <li>Annotation misconfiguration</li>
+                </ul>
+
+                <h3>Quick Fixes</h3>
+                <ul>
+                    <li>Add <code>debug=true</code> to application.properties</li>
+                    <li>Check your configuration files</li>
+                    <li>Verify database connection settings</li>
+                    <li>Check bean annotations</li>
+                    <li>Clean and rebuild project</li>
+                </ul>
+            </div>
+
+            <div class="common-issues">
+                <h3>Specific Issues for SportX</h3>
+
+                <div class="issue">
+                    <h4>Database Configuration</h4>
+                    <p>Check if your SportX application has correct database settings in application.properties.</p>
+                </div>
+
+                <div class="issue">
+                    <h4>Repository Interfaces</h4>
+                    <p>Ensure all your repository interfaces extend JpaRepository or similar Spring Data interfaces.</p>
+                </div>
+
+                <div class="issue">
+                    <h4>Service Annotations</h4>
+                    <p>Verify that your service implementations are annotated with <code>@Service</code>.</p>
+                </div>
+
+                <div class="issue">
+                    <h4>Entity Mappings</h4>
+                    <p>Check that your entity classes (Member, IdCard, etc.) are properly annotated with <code>@Entity</code>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 SportX Development Team | Spring Boot Troubleshooting Guide</p>
+    </footer>
+</div>
+</body>
+</html>
